@@ -221,3 +221,14 @@ title and referrer: no names, e-mails, ids or query strings reach Umami. No cust
 Ports inside `edusport_net`: frontend 3000, backend 1337, postgres 5432.
 None are published on the host. nginx (in the backend stack) publishes 80
 and 443.
+
+## Production env file from a GitHub secret
+
+`.env.production` on the VM is written by the deploy workflow from the
+repository secret `ENV_PRODUCTION` (the whole dotenv file). Edit the secret,
+then run the deploy; do not edit the file on the VM, the next deploy
+overwrites it. An empty or missing secret fails the deploy before anything
+changes on the server. When the content differs, the previous file is kept as
+`.env.production.bak-<UTC timestamp>` (newest 5 kept) and the new file is
+installed with mode 600. The log shows only the line count and
+changed/unchanged, never values.
